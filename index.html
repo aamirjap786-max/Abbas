@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0418">
+<title>Happy ?? ✦ A Pink Galaxy</title>
+<meta name="description" content="A little universe, created just for Swastika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Great+Vibes&family=Quicksand:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/extra.css?v=4">
+</head>
+<body>
+
+<!-- 3D + 2D layers -->
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+<div class="vignette"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-orb"></div>
+  <p>Gathering stardust…</p>
+</div>
+
+<!-- Chapter dots -->
+<nav id="dots" class="hidden" aria-label="Chapters"></nav>
+
+<!-- Music controls -->
+<div id="music" class="hidden">
+  <button id="musicBtn" aria-label="Play or pause music">♪</button>
+  <input id="vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volume">
+</div>
+
+<!-- ============ 1. INTRO ============ -->
+<section class="stage" id="s-intro">
+  <div class="intro-text">
+    <p class="script" id="introLine"></p>
+    <button class="btn glow" id="openBtn">Open Your Surprise</button>
+  </div>
+</section>
+
+<!-- ============ 2. HOME ============ -->
+<section class="stage" id="s-home">
+  <div class="home-top">
+    <div class="eyebrow">✦ a pink galaxy awaits ✦</div>
+  </div>
+  <div class="home-bottom">
+    <p class="script" id="homeSub"></p>
+    <button class="btn glow" data-next>Begin Our Story</button>
+  </div>
+</section>
+
+<!-- ============ 2b. STORY ============ -->
+<section class="stage" id="s-story">
+  <div class="panel-top"><div class="eyebrow">✦ Our Story ✦</div></div>
+  <div class="story-center"><p class="script story-line" id="storyLine"></p></div>
+  <div class="panel-bottom">
+    <button class="btn glow hidden" id="storyNext" data-next>Explore The Galaxy</button>
+    <button class="chip" id="storySkip">Skip ›</button>
+  </div>
+</section>
+
+<!-- ============ 3. GALAXY ============ -->
+<section class="stage" id="s-galaxy">
+  <div class="panel-top">
+    <h2 class="title">Your Galaxy</h2>
+    <p class="hint">Drag to look around · tap the glowing things ✦</p>
+  </div>
+  <div class="panel-bottom">
+    <button class="btn glow" data-next>See Our Memories</button>
+  </div>
+</section>
+
+<!-- ============ 4. GALLERY ============ -->
+<section class="stage" id="s-gallery">
+  <div class="panel-top">
+    <h2 class="title">Our Memories</h2>
+    <p class="hint">Swipe the frames · tap a photo to enlarge</p>
+  </div>
+  <div class="gal-controls">
+    <button class="round" id="galPrev" aria-label="Previous">‹</button>
+    <div class="gal-caption" id="galCaption"></div>
+    <button class="round" id="galNext" aria-label="Next">›</button>
+  </div>
+  <div class="gal-tools">
+    <button class="chip" id="galAuto">❚❚ Auto</button>
+    <button class="chip" id="galTimeline">Timeline</button>
+    <button class="chip" id="galEnlarge">Enlarge</button>
+  </div>
+  <div class="panel-bottom">
+    <button class="btn glow" data-next>Photo Globe</button>
+  </div>
+
+  <!-- timeline drawer -->
+  <div id="timeline" class="drawer">
+    <button class="close" id="tlClose" aria-label="Close">✕</button>
+    <h3 class="script big">Our Timeline</h3>
+    <div class="tl-list" id="tlList"></div>
+  </div>
+</section>
+
+<!-- ============ 4a. PHOTO GLOBE ============ -->
+<section class="stage" id="s-globe">
+  <div class="panel-top">
+    <h2 class="title">Memory Globe</h2>
+    <p class="hint">Drag to spin · tap a photo to enlarge</p>
+  </div>
+  <div class="panel-bottom"><button class="btn glow" data-next>Photo Spiral</button></div>
+</section>
+
+<!-- ============ 4a2. PHOTO SPIRAL ============ -->
+<section class="stage" id="s-helix">
+  <div class="panel-top">
+    <h2 class="title">Spiral Of Us</h2>
+    <p class="hint">Drag to spin · tap a photo to enlarge</p>
+  </div>
+  <div class="panel-bottom"><button class="btn glow" data-next>Why I Love You</button></div>
+</section>
+
+<!-- ============ 4b. REASONS ============ -->
+<section class="stage" id="s-reasons">
+  <div class="panel-top">
+    <h2 class="title">Reasons I Love You</h2>
+    <p class="hint" id="rCount">Tap the card for the next reason ♥</p>
+  </div>
+  <div class="rcard-wrap">
+    <div class="rcard" id="rCard">
+      <div class="r-num" id="rNum"></div>
+      <p class="r-text" id="rText"></p>
+      <div class="r-heart">♥</div>
+    </div>
+  </div>
+  <div class="panel-bottom"><button class="btn glow hidden" id="reasonsNext" data-next>Time For Cake</button></div>
+</section>
+
+<!-- ============ 5. CAKE ============ -->
+<section class="stage" id="s-cake">
+  <div class="panel-top">
+    <h2 class="title">Make A Wish</h2>
+    <p class="hint" id="cakeHint">Close your eyes… and wish with all your heart</p>
+  </div>
+  <div class="cake-actions">
+    <button class="btn" id="wishBtn">✦ Make A Wish</button>
+    <button class="btn glow" id="blowBtn" disabled>Blow The Candles</button>
+  </div>
+  <div class="panel-bottom">
+    <button class="btn ghost hidden" id="cakeNext" data-next>Catch A Falling Star</button>
+  </div>
+</section>
+
+<!-- ============ 5b. FALLING STARS ============ -->
+<section class="stage" id="s-stars">
+  <div class="panel-top">
+    <h2 class="title">Falling Stars</h2>
+    <p class="hint" id="starHint">Tap the shooting stars to catch your wishes · 0 / 7</p>
+  </div>
+  <div id="starField"></div>
+  <div class="wish-line script" id="wishLine"></div>
+  <div class="panel-bottom"><button class="btn glow hidden" id="starsNext" data-next>Launch Rockets</button></div>
+</section>
+
+<!-- ============ 5c. WISH ROCKETS ============ -->
+<section class="stage" id="s-rockets">
+  <div class="panel-top">
+    <h2 class="title">Wish Rockets</h2>
+    <p class="hint" id="rkHint">Watch the rockets write in the sky ✦</p>
+  </div>
+  <div class="rk-tools"><button class="chip" id="rkAgain">↺ Launch again</button></div>
+  <div class="panel-bottom"><button class="btn glow hidden" id="rocketsNext" data-next>More Fireworks</button></div>
+</section>
+
+<!-- ============ 6. FIREWORKS ============ -->
+<section class="stage" id="s-fireworks">
+  <div class="panel-top">
+    <h2 class="title">Celebrate!</h2>
+    <p class="hint">Touch the sky to make magic ✦</p>
+  </div>
+  <div class="panel-bottom">
+    <button class="btn glow" data-next>Open Your Letter</button>
+  </div>
+</section>
+
+<!-- ============ 7. LETTER ============ -->
+<section class="stage" id="s-letter">
+  <div class="letter-wrap">
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-paper" id="paper">
+        <div class="paper-inner">
+          <h3 class="hand" id="letterTitle"></h3>
+          <p class="hand body" id="letterBody"></p>
+          <p class="hand sign" id="letterSign"></p>
+        </div>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap" id="flap"></div>
+      <div class="env-seal" id="seal">♥</div>
+    </div>
+    <p class="hint center" id="letterHint">Tap the envelope to open your letter</p>
+  </div>
+  <div class="panel-bottom">
+    <button class="btn glow hidden" id="letterNext" data-next>One More Promise</button>
+  </div>
+</section>
+
+<!-- ============ 7b. PROMISE ============ -->
+<section class="stage" id="s-promise">
+  <div class="panel-top"><h2 class="title">My Promise</h2></div>
+  <div class="promise-wrap">
+    <svg id="hSvg" viewBox="0 0 200 180" aria-hidden="true">
+      <defs><linearGradient id="hGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff5fb0"/><stop offset=".6" stop-color="#c39bff"/><stop offset="1" stop-color="#ffd98a"/>
+      </linearGradient></defs>
+      <path id="hPath" d="M100 165 C20 110 0 60 40 30 C70 8 100 30 100 50 C100 30 130 8 160 30 C200 60 180 110 100 165 Z"/>
+    </svg>
+    <p class="script promise-line" id="promiseLine"></p>
+  </div>
+  <div class="panel-bottom"><button class="btn glow hidden" id="promiseNext" data-next>The Final Surprise</button></div>
+</section>
+
+<!-- ============ 8. FINAL ============ -->
+<section class="stage" id="s-final">
+  <div class="final-top">
+    <h1 class="final-name" id="finalName"></h1>
+  </div>
+  <div class="final-bottom">
+    <p class="script final-msg" id="finalMsg"></p>
+    <p class="script final-sub" id="finalSub"></p>
+    <div class="final-btns">
+      <button class="chip" id="replayBtn">↺ Replay</button>
+      <button class="chip" id="burstBtn">✦ More magic</button>
+      <button class="chip" id="contBtn" data-next>Continue ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="hidden">
+  <button class="close" id="lbClose" aria-label="Close">✕</button>
+  <button class="round lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="round lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<!-- Libraries (classic scripts so it also works from file:// and any static host) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- App modules -->
+<script src="js/config.js?v=4"></script>
+<script src="js/fx.js?v=4"></script>
+<script src="js/audio.js?v=4"></script>
+<script src="js/scene.js?v=4"></script>
+<script src="js/scene2.js?v=4"></script>
+<script src="js/scene3.js?v=4"></script>
+<script src="js/config-extra.js?v=4"></script>
+<script src="js/extra.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
+</body>
+</html>
