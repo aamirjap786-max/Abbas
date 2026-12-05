@@ -1,0 +1,71 @@
+/* ============================================================
+   STYLES FOR PAGES 16-20 + 20-page counter
+   (loaded after style.css; only adds new rules)
+   ============================================================ */
+
+/* 20 progress dots stay compact on phones */
+@media (max-width: 560px) {
+  #dots { gap: 3px; }
+  #dots i { width: 4px; height: 4px; }
+  #dots i.on { width: 12px; }
+}
+#pageCount {
+  position: fixed; z-index: 20; top: calc(var(--safe-t) + 32px); left: 14px; display: none;
+  font: 600 .62rem 'Cinzel', serif; letter-spacing: .18em; color: var(--gold); text-shadow: 0 0 8px rgba(255,217,138,.6);
+  pointer-events: none;
+}
+
+/* ---------- 16 journey ---------- */
+.mcard {
+  position: absolute; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-b) + 96px);
+  width: min(86vw, 430px); padding: 14px 18px 16px; border-radius: 20px; text-align: center; opacity: 0;
+  background: rgba(40,16,70,.62); border: 1px solid rgba(255,255,255,.26);
+  box-shadow: 0 0 34px rgba(255,190,110,.28), inset 0 0 22px rgba(255,255,255,.05);
+}
+.mc-n { font-family: 'Cinzel', serif; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.mc-cap { font-family: 'Great Vibes', cursive; font-size: 1.75rem; line-height: 1.15; color: var(--pink-soft); margin-top: 4px; text-shadow: 0 0 14px rgba(255,95,176,.6); }
+.mc-note { font-size: .88rem; color: rgba(255,236,246,.88); margin-top: 6px; line-height: 1.45; }
+
+/* ---------- 17 sky of wishes ---------- */
+.wish-glow {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 0 26px; text-align: center; opacity: 0;
+  font-family: 'Great Vibes', cursive; font-size: clamp(2rem, 8.6vw, 3.5rem); line-height: 1.2; color: #fff6d8;
+  text-shadow: 0 0 16px rgba(255,217,138,.95), 0 0 42px rgba(255,95,176,.7); pointer-events: none;
+}
+
+/* ---------- 18 gift ---------- */
+.g-msg {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--safe-b) + 108px); padding: 0 24px; text-align: center; white-space: pre-line;
+  font-family: 'Great Vibes', cursive; font-size: clamp(1.7rem, 7vw, 2.5rem); line-height: 1.25; color: #fff6d8; min-height: 5em;
+  text-shadow: 0 0 16px rgba(255,217,138,.9), 0 0 36px rgba(255,95,176,.6); pointer-events: none;
+}
+
+/* ---------- 20 eternal finale ---------- */
+.et-top { position: absolute; top: calc(var(--safe-t) + 64px); left: 0; right: 0; text-align: center; }
+.et-sub { font-size: clamp(1.8rem, 7.5vw, 2.8rem); opacity: 0; }
+.et-name {
+  margin-top: 4px; font-family: 'Cinzel Decorative', serif; font-weight: 900; letter-spacing: .08em;
+  font-size: clamp(2.3rem, 12.5vw, 4.6rem); filter: drop-shadow(0 0 22px rgba(255,217,138,.75));
+}
+.et-l {
+  display: inline-block; background: linear-gradient(180deg, #fff 0%, #ffe3a0 45%, #ff9ac8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.et-bottom {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--safe-b) + 28px); padding: 0 22px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.et-msg { font-size: clamp(1.5rem, 6.4vw, 2.2rem); min-height: 3.6em; max-width: 560px; }
+
+/* page 15 now has 3 chips: let them wrap instead of overflowing */
+.final-btns { flex-wrap: wrap; justify-content: center; }
+
+/* ---------- extra romance polish ---------- */
+.title, .et-name {
+  background-size: 100% 220%; animation: swShimmer 6s ease-in-out infinite alternate;
+}
+@keyframes swShimmer { from { background-position: 0 0; } to { background-position: 0 100%; } }
+.script { text-shadow: 0 0 18px rgba(255,140,200,.55); }
+.btn.glow { box-shadow: 0 0 22px rgba(255,95,176,.55), 0 0 54px rgba(155,92,255,.35); animation: swBeat 2.6s ease-in-out infinite; }
+@keyframes swBeat { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .title, .et-name, .btn.glow { animation: none; } }
